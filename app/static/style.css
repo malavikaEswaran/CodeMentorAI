@@ -1,0 +1,6 @@
+body{background:#f3f6f8;color:#172033}
+.side{background:#14213d;min-width:220px}@media(min-width:768px){.side{min-height:100vh}}
+.side a{display:block;color:#dbe4f0;padding:.4rem 0;text-decoration:none}.side .brand{font:700 1.3rem Consolas,monospace;color:#fbbf24}
+.btn-primary{background:#0f766e;border-color:#0f766e}
+.stat b{font-size:1.8rem;color:#0f766e}.narrow{max-width:420px}.pre{white-space:pre-wrap}
+pre{background:#14213d;color:#e2e8f0;padding:1rem;border-radius:6px}.code{font-family:Consolas,monospace}a.card{text-decoration:none}

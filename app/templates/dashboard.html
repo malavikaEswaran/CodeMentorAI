@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}<h2>Welcome, {{ g.user.name }}</h2>
+<div class="row g-3 my-2">{% for label,v in [('Modules',total),('Completed',done),('Pending',total-done),('Attempts',s.attempts),('Average %',s.average),('Highest %',s.highest),('Lowest %',s.lowest),('Latest %',s.latest)] %}
+<div class="col-6 col-lg-3"><div class="card p-3 stat"><b>{{ v }}</b>{{ label }}</div></div>{% endfor %}</div>
+<label>Learning progress</label><progress class="w-100" max="{{ total or 1 }}" value="{{ done }}"></progress>
+{% if advice %}<div class="alert alert-warning"><b>{{ advice[0] }}.</b> {{ advice[1] }}</div>{% endif %}
+<h4>Average by module</h4><canvas id="c" height="90"></canvas>
+<h4 class="mt-4">Reminders</h4><ul>{% for m in pending %}<li>Finish <a href="/learn/{{ m._id }}">{{ m.title }}</a></li>{% endfor %}
+{% for a in untaken %}<li>Take <a href="/test/{{ a._id }}">{{ a.title }}</a></li>{% endfor %}{% if not pending and not untaken %}<li>You are all caught up.</li>{% endif %}</ul>
+<h4>Recent activity</h4><table class="table">{% for r in rows %}<tr><td>{{ r.date.strftime('%d %b %Y') }}</td><td>{{ r.title }}</td><td>{{ r.score }}/{{ r.total }} ({{ r.percentage }}%)</td></tr>{% else %}<tr><td>No attempts yet. Open a module and take a quiz.</td></tr>{% endfor %}</table>
+<form method="post" action="/profile" class="d-flex gap-2 narrow">{{ token() }}<input class="form-control" name="name" value="{{ g.user.name }}" aria-label="Name"><button class="btn btn-outline-primary text-nowrap">Save profile</button></form>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>new Chart(document.getElementById('c'),{type:'bar',data:{labels:{{ s.modules.keys()|list|tojson }},datasets:[{label:'Average %',data:{{ s.modules.values()|list|tojson }},backgroundColor:'#0f766e'}]},options:{scales:{y:{min:0,max:100}}}})</script>
+{% endblock %}

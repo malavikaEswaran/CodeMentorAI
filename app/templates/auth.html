@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+{% if mode=='home' %}<div class="py-5"><h1 class="display-4">Write code. Find the bug. Get better.</h1>
+<p class="lead">Lessons in Java, Python, C, C++, SQL and JavaScript, with quizzes that show what to revise next.</p>
+<a class="btn btn-primary btn-lg" href="/register">Create student account</a></div>
+{% else %}<form method="post" action="{{ '/register' if mode=='register' else '/login' }}" class="card p-4 narrow">{{ token() }}
+<h2>{{ 'Create account' if mode=='register' else ('Admin login' if admin else 'Student login') }}</h2>
+{% if mode=='register' %}<input class="form-control mb-2" name="name" placeholder="Name" required>{% endif %}
+<input class="form-control mb-2" type="email" name="email" placeholder="Email" required>
+<input class="form-control mb-3" type="password" name="password" placeholder="Password" required>
+<button class="btn btn-primary">{{ 'Create account' if mode=='register' else 'Log in' }}</button></form>{% endif %}
+{% endblock %}

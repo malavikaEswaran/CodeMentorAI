@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h2>{{ a.title }}</h2>
+{% if results %}<div class="alert alert-warning">Score {{ pct }}%. <b>{{ advice[0] }}.</b> {{ advice[1] }}</div>{% endif %}
+<form method="post">{{ token() }}{% for q in a.questions %}{% set i = loop.index0 %}<div class="card p-3 mb-3"><p><b>{{ q.prompt }}</b></p>
+{% if q.code and a.type in ('mcq','output') %}<pre>{{ q.code }}</pre>{% endif %}
+{% if a.type=='mcq' %}{% for o in q.options %}<label class="d-block"><input type="radio" name="q{{ i }}" value="{{ o }}" {% if answers and answers[i]==o %}checked{% endif %}> {{ o }}</label>{% endfor %}
+{% else %}<textarea class="form-control code" name="q{{ i }}" rows="{{ 3 if a.type=='output' else 10 }}" aria-label="Your answer">{{ answers[i] if answers else (q.code if a.type=='debugging' else '') }}</textarea>{% endif %}
+{% if results %}<p class="mt-2 {{ 'text-success' if results[i].ok else 'text-danger' }} pre">{{ results[i].note }}</p>{% endif %}</div>{% endfor %}
+<button class="btn btn-primary">Submit answers</button></form>{% endblock %}

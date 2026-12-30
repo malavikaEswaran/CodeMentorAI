@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+{% if m %}<h2>{{ m.title }}</h2><h4>Notes</h4><div class="pre">{{ m.notes }}</div>
+<h4>Example</h4><pre>{{ m.example }}</pre><p>{{ m.explanation }}</p><h5>Expected output</h5><pre>{{ m.output }}</pre>
+<h4>Practice</h4><div class="pre">{{ m.practice }}</div>
+<h4>Assessments</h4>{% for a in tests %}<a class="btn btn-outline-primary me-2 mb-2" href="/test/{{ a._id }}">{{ a.title }}</a>{% else %}<p>No assessments for this module yet.</p>{% endfor %}
+<form method="post" class="mt-3">{{ token() }}<button class="btn btn-primary">Mark module complete</button></form>
+{% else %}<h2>Learn and practise</h2><div class="row g-3">{% for x in modules %}<div class="col-md-4"><a class="card p-3" href="/learn/{{ x._id }}"><b>{{ x.language }}</b>{{ x.title }}</a></div>{% endfor %}</div>{% endif %}
+{% endblock %}

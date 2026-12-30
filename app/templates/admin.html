@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+{% if edit is defined %}<h2>Edit {{ kind.replace('_',' ') }}</h2><form method="post">{{ token() }}<textarea class="form-control code mb-2" rows="22" name="json">{{ edit }}</textarea>
+<button class="btn btn-primary">Save</button> {% if key!='new' %}<button class="btn btn-outline-danger" name="delete" value="1">Delete</button>{% endif %}</form>
+{% else %}<h2>Admin dashboard</h2><p>{{ students|length }} students, {{ s.attempts }} attempts, average {{ s.average }}%</p>
+{% for kind,docs in data.items() %}<h4>{{ kind.replace('_',' ')|capitalize }}</h4><a class="btn btn-sm btn-primary mb-2" href="/admin/{{ kind }}/new">Add</a>
+<ul>{% for d in docs %}<li><a href="/admin/{{ kind }}/{{ d._id }}">{{ d.title }}</a> <small>{{ d._id }}</small></li>{% endfor %}</ul>{% endfor %}
+<h4>Student performance</h4><table class="table">{% for name,avg in s.modules.items() %}<tr><td>{{ name }}</td><td>{{ avg }}%</td></tr>{% endfor %}</table>
+<h4>Registered students</h4><ul>{% for u in students %}<li>{{ u.name }} ({{ u.email }})</li>{% endfor %}</ul>
+<h4>Recent results</h4><table class="table">{% for r in rows %}<tr><td>{{ names.get(r.student_id) }}</td><td>{{ r.title }}</td><td>{{ r.percentage }}%</td></tr>{% endfor %}</table>{% endif %}
+{% endblock %}
